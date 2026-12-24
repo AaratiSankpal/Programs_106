@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do List Manager</title>
+  <link rel="stylesheet" href="TO_DO.css" />
+</head>
+<body>
+  <main class="todo-card">
+    <h1>1. To-Do List Manager</h1>
+
+    <div class="controls">
+      <input
+        type="text"
+        id="taskInput"
+        placeholder="Enter a task"
+        aria-label="Enter a task"
+      />
+      <button type="button" id="addBtn" class="btn btn-primary">Add Task</button>
+      <button type="button" id="clearBtn" class="btn btn-primary">Clear All</button>
+    </div>
+
+    <ul id="taskList" class="task-list"></ul>
+  </main>
+
+  <script src="TO_DO.js"></script>
+</body>
+</html>

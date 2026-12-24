@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Even and Odd Number Filter</title>
+  <link rel="stylesheet" href="even-odd-filter.css" />
+</head>
+<body>
+  <main class="filter-app">
+    <h1>4. Even and Odd Number Filter</h1>
+
+    <div class="input-row">
+      <input
+        type="number"
+        id="numberInput"
+        placeholder="Enter a whole number"
+        step="1"
+        aria-label="Enter a whole number"
+      />
+      <button type="button" id="addNumberBtn" class="btn btn-blue">Add Number</button>
+    </div>
+
+    <p id="errorMessage" class="error-message" aria-live="polite"></p>
+
+    <div class="action-row">
+      <button type="button" id="showEvenBtn" class="btn btn-green">Show Even</button>
+      <button type="button" id="showOddBtn" class="btn btn-yellow">Show Odd</button>
+      <button type="button" id="clearBtn" class="btn btn-red">Clear</button>
+    </div>
+
+    <section class="panel panel-blue" aria-label="Original Array">
+      <div class="panel-header">Original Array</div>
+      <div id="originalArrayBox" class="panel-body"></div>
+    </section>
+
+    <div class="split-grid">
+      <section class="panel panel-green" aria-label="Even Numbers">
+        <div class="panel-header">Even Numbers</div>
+        <div id="evenNumbersBox" class="panel-body"></div>
+      </section>
+
+      <section class="panel panel-yellow" aria-label="Odd Numbers">
+        <div class="panel-header">Odd Numbers</div>
+        <div id="oddNumbersBox" class="panel-body"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="even-odd-filter.js"></script>
+</body>
+</html>

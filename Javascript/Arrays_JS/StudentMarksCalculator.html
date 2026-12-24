@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Marks Calculator</title>
+  <link rel="stylesheet" href="EmployeeManagementSystem.css" />
+</head>
+<body>
+  <main class="calculator-card">
+    <h1>2. Student Marks Calculator</h1>
+
+    <div class="controls">
+      <input
+        type="number"
+        id="markInput"
+        placeholder="Enter a mark"
+        min="0"
+        max="100"
+        step="any"
+        aria-label="Enter a mark"
+      />
+      <button type="button" id="addMarkBtn" class="btn btn-primary">Add Mark</button>
+      <button type="button" id="calculateBtn" class="btn btn-primary">Calculate</button>
+      <button type="button" id="resetBtn" class="btn btn-primary">Reset</button>
+    </div>
+
+    <p id="statusMessage" class="status-message" aria-live="polite"></p>
+
+    <section class="results-box" aria-label="Calculated Marks Results">
+      <p><strong>Total Marks:</strong> <span id="totalMarks">-</span></p>
+      <p><strong>Average Marks:</strong> <span id="averageMarks">-</span></p>
+      <p><strong>Highest Mark:</strong> <span id="highestMark">-</span></p>
+      <p><strong>Lowest Mark:</strong> <span id="lowestMark">-</span></p>
+    </section>
+  </main>
+
+  <script src="EmployeeManagementSystem.js"></script>
+</body>
+</html>

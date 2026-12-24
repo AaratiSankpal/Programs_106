@@ -36,4 +36,4 @@ rl.question("Enter first number: ", (first) => {
       rl.close();
     });
   });
-});
+});no

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search in an Array</title>
+  <link rel="stylesheet" href="search-array.css" />
+</head>
+<body>
+  <main class="search-card">
+    <h1>3. Search in an Array</h1>
+
+    <div class="search-controls">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search value (e.g. audi, tata)"
+        aria-label="Search value in array"
+      />
+      <button type="button" id="searchBtn" class="btn-search">Search</button>
+    </div>
+
+    <section class="array-section" aria-label="Array items">
+      <h2>Array Items</h2>
+      <ul id="arrayItems" class="array-list"></ul>
+    </section>
+
+    <p id="resultMessage" class="result-message" aria-live="polite"></p>
+  </main>
+
+  <script src="search-array.js"></script>
+</body>
+</html>
