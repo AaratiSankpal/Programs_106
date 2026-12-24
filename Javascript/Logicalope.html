@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assignment 3: Logical Operators</title>
+  <style>
+    body {
+      font-family: Consolas, Monaco, "Courier New", monospace;
+      background-color: #f9fafb;
+      padding: 24px;
+    }
+    .output {
+      color: #15803d;
+      font-size: 18px;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+  <div id="output" class="output"></div>
+
+  <script>
+    const mathInput = prompt("Enter Math score:");
+    const scienceInput = prompt("Enter Science score:");
+
+    const mathScore = Number(mathInput);
+    const scienceScore = Number(scienceInput);
+
+    const isEligible = mathScore >= 90 && scienceScore >= 85;
+
+    const resultText =
+      `Enter Math score: ${mathScore}\n` +
+      `Enter Science score: ${scienceScore}\n` +
+      `Scholarship Eligibility: ${isEligible}`;
+
+    document.getElementById("output").textContent = resultText;
+    console.log(resultText);
+  </script>
+</body>
+</html>

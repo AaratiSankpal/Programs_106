@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assignment 5: Operator Precedence</title>
+  <style>
+    body {
+      font-family: Consolas, Monaco, "Courier New", monospace;
+      background-color: #f9fafb;
+      padding: 24px;
+    }
+    .output {
+      color: #15803d;
+      font-size: 18px;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+    .explanation {
+      margin-top: 24px;
+      max-width: 720px;
+      font-family: system-ui, -apple-system, sans-serif;
+      color: #1f2937;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div id="output" class="output"></div>
+  <div id="explanation" class="explanation"></div>
+
+  <script>
+    const expr1 = 10 + 3 * 5;
+    const expr2 = (10 + 3) * 5;
+    const expr3 = 20 / 2 + 3;
+    const expr4 = 20 / (2 + 3);
+
+    const lines = [
+      `10 + 3 * 5 = ${expr1}`,
+      `(10 + 3) * 5 = ${expr2}`,
+      `20 / 2 + 3 = ${expr3}`,
+      `20 / (2 + 3) = ${expr4}`
+    ];
+
+    lines.forEach((line) => console.log(line));
+    document.getElementById("output").textContent = lines.join("\n");
+
+
+    console.log(explanationText);
+    document.getElementById("explanation").textContent = explanationText;
+  </script>
+</body>
+</html>

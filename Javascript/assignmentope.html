@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assignment 4: Assignment Operators</title>
+  <style>
+    body {
+      font-family: Consolas, Monaco, "Courier New", monospace;
+      background-color: #f9fafb;
+      padding: 24px;
+    }
+    .output {
+      color: #15803d;
+      font-size: 18px;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+  <div id="output" class="output"></div>
+
+  <script>
+    let x = 10;
+    const lines = [];
+
+    lines.push(`Initial value of x: ${x}`);
+    console.log(`Initial value of x: ${x}`);
+
+    x += 5;
+    lines.push(`After adding 5: ${x}`);
+    console.log(`After adding 5: ${x}`);
+
+    x *= 3;
+    lines.push(`After multiplying by 3: ${x}`);
+    console.log(`After multiplying by 3: ${x}`);
+
+    x -= 10;
+    lines.push(`After subtracting 10: ${x}`);
+    console.log(`After subtracting 10: ${x}`);
+
+    x /= 2;
+    lines.push(`After dividing by 2: ${x}`);
+    console.log(`After dividing by 2: ${x}`);
+
+    x %= 3;
+    lines.push(`Modulus with 3: ${x}`);
+    console.log(`Modulus with 3: ${x}`);
+
+    document.getElementById("output").textContent = lines.join("\n");
+  </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Voting Eligibility</title>
+</head>
+<body>
+
+    <h2>Voting Eligibility Check</h2>
+
+    <script>
+       
+        let age = Number(prompt("Enter age:"));
+
+        let citizen = prompt("Are you a citizen (true/false)?");
+
+        
+        citizen = citizen === "true";
+
+       
+        let eligible = (age >= 18) && citizen && !false;
+
+        
+        console.log("Eligible to vote: " + eligible);
+    </script>
+
+</body>
+</html>

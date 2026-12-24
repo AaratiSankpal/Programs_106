@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>iPhone Website</title>
+    <link rel="stylesheet" href="SinglePageiPhone.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <h2>iPhone</h2>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#specifications">Specifications</a></li>
+        </ul>
+
+        <button onclick="buyNow()">Buy Now</button>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home">
+        <div class="content">
+            <h1>iPhone</h1>
+            <h2>Bigger. Better. Brighter.</h2>
+
+            <p>
+                Experience the next level of innovation
+                with the amazing iPhone.
+            </p>
+
+            <button onclick="explore()">Explore More</button>
+        </div>
+
+        <div class="image">
+            <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=500"
+                 alt="iPhone">
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features">
+        <h1>Key Features</h1>
+
+        <div class="features">
+
+            <div class="card">
+                <h2>⚡</h2>
+                <h3>Fast Processor</h3>
+                <p>Superfast performance.</p>
+            </div>
+
+            <div class="card">
+                <h2>📷</h2>
+                <h3>Pro Camera</h3>
+                <p>Capture beautiful photos.</p>
+            </div>
+
+            <div class="card">
+                <h2>🔋</h2>
+                <h3>Battery</h3>
+                <p>Long-lasting battery life.</p>
+            </div>
+
+            <div class="card">
+                <h2>📱</h2>
+                <h3>Display</h3>
+                <p>Beautiful display quality.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Specifications Section -->
+    <section id="specifications">
+        <h1>Specifications</h1>
+
+        <p>Display: Super Retina XDR</p>
+        <p>Processor: A18 Bionic Chip</p>
+        <p>Camera: 48 MP Camera</p>
+        <p>Battery: All Day Battery</p>
+        <p>Storage: 128GB / 256GB / 512GB</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h2>iPhone</h2>
+        <p>© 2026 iPhone Website. All Rights Reserved.</p>
+    </footer>
+
+    <!--<script src="script.js"></script>-->
+
+<script>
+
+    
+function buyNow() {
+    alert("Thank you for your interest in iPhone!");
+}
+
+function explore() {
+    document.getElementById("features").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assignment 2: Comparison Operators</title>
+  <style>
+    body {
+      font-family: Consolas, Monaco, "Courier New", monospace;
+      background-color: #f9fafb;
+      padding: 24px;
+    }
+    .output {
+      color: #15803d;
+      font-size: 18px;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+  <div id="output" class="output"></div>
+
+  <script>
+    const firstInput = prompt("Enter the first number:");
+    const secondInput = prompt("Enter the second number:");
+
+    const num1 = Number(firstInput);
+    const num2 = Number(secondInput);
+
+    const isGreater = num1 > num2;
+    const isLess = num1 < num2;
+    const isEqual = num1 === num2;
+
+    const resultText =
+      `Enter the first number: ${num1}\n` +
+      `Enter the second number: ${num2}\n` +
+      `Is first number greater than second? ${isGreater}\n` +
+      `Is first number less than second? ${isLess}\n` +
+      `Are the two numbers equal? ${isEqual}`;
+
+    document.getElementById("output").textContent = resultText;
+    console.log(resultText);
+  </script>
+</body>
+</html>

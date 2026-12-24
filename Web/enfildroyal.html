@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Continental GT 650 — Color Sync Card</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --theme-color: #9e1125;
+      --theme-hover: #7c0c1c;
+    }
+
+    .product-card {
+      max-width: 390px;
+      border-radius: 14px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08) !important;
+    }
+
+    .product-img-wrap {
+      height: 230px;
+      background-color: #ffffff;
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+    }
+
+    .product-img-wrap img {
+      max-height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+      transition: opacity 0.2s ease, filter 0.25s ease;
+    }
+
+    .product-img-wrap img.is-swapping {
+      opacity: 0.25;
+    }
+
+    .badge-theme {
+      background-color: var(--theme-color);
+      letter-spacing: 0.06em;
+      transition: background-color 0.25s ease;
+    }
+
+    .color-swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .color-swatch:hover {
+      transform: scale(1.08);
+    }
+
+    .color-swatch.active {
+      box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--theme-color);
+    }
+
+    /* All action buttons share the selected theme color */
+    .btn-theme,
+    .btn-theme-outline {
+      border-radius: 8px;
+      font-weight: 500;
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .btn-theme {
+      background-color: var(--theme-color);
+      border-color: var(--theme-color);
+      color: #ffffff;
+    }
+
+    .btn-theme:hover,
+    .btn-theme:focus {
+      background-color: var(--theme-hover);
+      border-color: var(--theme-hover);
+      color: #ffffff;
+    }
+
+    .btn-theme-outline {
+      background-color: transparent;
+      border-color: var(--theme-color);
+      color: var(--theme-color);
+    }
+
+    .btn-theme-outline:hover,
+    .btn-theme-outline:focus {
+      background-color: var(--theme-color);
+      border-color: var(--theme-color);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body class="bg-light py-5">
+  <div class="container d-flex justify-content-center">
+    <div class="card product-card w-100 border shadow-sm">
+      <!-- Image -->
+      <div class="product-img-wrap d-flex align-items-center justify-content-center p-4">
+        <img
+          id="bikeImage"
+          src="def.jpegs"
+          alt="Defender"
+        />
+      </div>
+
+      <!-- Body -->
+      <div class="card-body p-4 pt-2">
+        <span class="badge badge-theme text-uppercase fw-semibold px-2 py-1 rounded-2 mb-3">
+          Car
+        </span>
+
+        <div class="d-flex align-items-baseline justify-content-between gap-2 mb-2">
+          <h2 class="h4 fw-semibold mb-0 text-dark">Defender</h2>
+          <span class="fw-semibold text-secondary">₹15.19L</span>
+        </div>
+
+        <p class="card-text text-secondary mb-4">
+          Some quick example text to build on the card title and make up the bulk
+          of the card's content.
+        </p>
+
+        <!-- 3 Color Choices -->
+        <div class="mb-4">
+          <label class="form-label fw-medium text-dark mb-2">
+            Pick a color:
+            <span id="selectedColorName" class="text-secondary fw-normal">Rocker Red</span>
+          </label>
+          <div class="d-flex align-items-center gap-2" role="radiogroup" aria-label="Pick a color">
+            <button
+              type="button"
+              class="color-swatch active"
+              style="background-color: #9e1125;"
+              data-color="Rocker Red"
+              data-hex="#9e1125"
+              data-hover="#7c0c1c"
+              data-img="continental-gt-red.png"
+              data-filter="none"
+              aria-label="Rocker Red"
+              aria-pressed="true"
+            ></button>
+            <button
+              type="button"
+              class="color-swatch"
+              style="background-color: #14532d;"
+              data-color="British Racing Green"
+              data-hex="#14532d"
+              data-hover="#0f3f22"
+              data-img="continental-gt-green.png"
+              data-filter="hue-rotate(145deg) saturate(0.85) brightness(0.75)"
+              aria-label="British Racing Green"
+              aria-pressed="false"
+            ></button>
+            <button
+              type="button"
+              class="color-swatch"
+              style="background-color: #4b5563;"
+              data-color="Apex Grey"
+              data-hex="#4b5563"
+              data-hover="#374151"
+              data-img="continental-gt-grey.png"
+              data-filter="grayscale(0.85) contrast(1.05)"
+              aria-label="Apex Grey"
+              aria-pressed="false"
+            ></button>
+          </div>
+        </div>
+
+        <!-- All Action Buttons Synced to Selected Color -->
+        <div class="d-grid gap-2">
+          <button type="button" class="btn btn-theme py-2" id="addToCartBtn">
+            Add To Cart
+          </button>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const swatches = document.querySelectorAll('.color-swatch');
+    const colorLabel = document.getElementById('selectedColorName');
+    const bikeImage = document.getElementById('bikeImage');
+    const addToCartBtn = document.getElementById('addToCartBtn');
+    const root = document.documentElement;
+
+    let activeColor = 'Rocker Red';
+
+    function setBikeImage(swatch) {
+      const nextSrc = swatch.dataset.img;
+      const nextFilter = swatch.dataset.filter || 'none';
+
+      bikeImage.classList.add('is-swapping');
+
+      const swap = () => {
+        bikeImage.style.filter = nextFilter;
+        bikeImage.classList.remove('is-swapping');
+      };
+
+      // Swap src if the file exists; fall back to CSS filter if not loaded
+      const probe = new Image();
+      probe.onload = () => {
+        bikeImage.src = nextSrc;
+        swap();
+      };
+      probe.onerror = swap;
+      probe.src = nextSrc;
+    }
+
+    swatches.forEach((swatch) => {
+      swatch.addEventListener('click', () => {
+        swatches.forEach((btn) => {
+          btn.classList.remove('active');
+          btn.setAttribute('aria-pressed', 'false');
+        });
+
+        swatch.classList.add('active');
+        swatch.setAttribute('aria-pressed', 'true');
+
+        const { color, hex, hover } = swatch.dataset;
+        activeColor = color;
+        colorLabel.textContent = color;
+
+        // Sync badge, active ring, and ALL action buttons to the chosen color
+        root.style.setProperty('--theme-color', hex);
+        root.style.setProperty('--theme-hover', hover);
+
+        setBikeImage(swatch);
+      });
+    });
+
+    addToCartBtn.addEventListener('click', () => {
+      addToCartBtn.textContent = `Added (${activeColor})`;
+      setTimeout(() => {
+        addToCartBtn.textContent = 'Add To Cart';
+      }, 1500);
+    });
+  </script>
+</body>
+</html>

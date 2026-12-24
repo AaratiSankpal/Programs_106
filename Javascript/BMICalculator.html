@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assignment 8: BMI Calculator</title>
+  <style>
+    body {
+      font-family: Consolas, Monaco, "Courier New", monospace;
+      background-color: #f9fafb;
+      padding: 24px;
+    }
+    .output {
+      color: #15803d;
+      font-size: 18px;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+  <div id="output" class="output"></div>
+
+  <script>
+    const weight = Number(prompt("Enter weight (kg):"));
+    const height = Number(prompt("Enter height (m):"));
+
+    const bmi = weight / (height ** 2);
+
+    let category;
+    if (bmi < 18.5) {
+      category = "Underweight";
+    } else if (bmi >= 18.5 && bmi < 25) {
+      category = "Normal weight";
+    } else if (bmi >= 25 && bmi < 30) {
+      category = "Overweight";
+    } else {
+      category = "Obesity";
+    }
+
+    const resultText =
+      `Enter weight (kg): ${weight}\n` +
+      `Enter height (m): ${height}\n` +
+      `BMI: ${bmi.toFixed(2)}\n` +
+      `Category: ${category}`;
+
+    document.getElementById("output").textContent = resultText;
+    console.log(resultText);
+  </script>
+</body>
+</html>

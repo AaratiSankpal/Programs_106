@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assignment 9: Even or Odd</title>
+  <style>
+    body {
+      font-family: Consolas, Monaco, "Courier New", monospace;
+      background-color: #f9fafb;
+      padding: 24px;
+    }
+    .output {
+      color: #15803d;
+      font-size: 18px;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+  <div id="output" class="output"></div>
+
+  <script>
+    const num = Number(prompt("Enter a number:"));
+    const parityMessage = num % 2 === 0 ? "The number is even." : "The number is odd.";
+
+    const resultText =
+      `Enter a number: ${num}\n` +
+      parityMessage;
+
+    document.getElementById("output").textContent = resultText;
+    console.log(resultText);
+  </script>
+</body>
+</html>

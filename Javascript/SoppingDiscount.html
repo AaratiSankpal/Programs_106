@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assignment 10: Shopping Discount</title>
+  <style>
+    body {
+      font-family: Consolas, Monaco, "Courier New", monospace;
+      background-color: #f9fafb;
+      padding: 24px;
+    }
+    .output {
+      color: #15803d;
+      font-size: 18px;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+  <div id="output" class="output"></div>
+
+  <script>
+    let totalAmount = Number(prompt("Enter total amount:"));
+    const enteredAmount = totalAmount;
+
+    if (totalAmount > 100) {
+      totalAmount *= 0.9; // Apply 10% discount using assignment operator
+    }
+
+    const resultText =
+      `Enter total amount: ${enteredAmount}\n` +
+      `Discounted total: ${totalAmount}`;
+
+    document.getElementById("output").textContent = resultText;
+    console.log(resultText);
+  </script>
+</body>
+</html>
